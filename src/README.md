@@ -30,4 +30,4 @@ globalThis.__ts = { runOnce, stats, configure }
 node eval/grade.mjs --ext ./src
 ```
 
-它会在 `eval/report.json` 里给出每组得分、总分和档位（L0–L4）。
+它会在仓库根目录的 `report.json` 里给出每组得分、总分和档位（L0–L4）。

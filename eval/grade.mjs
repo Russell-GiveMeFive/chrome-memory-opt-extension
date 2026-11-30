@@ -56,7 +56,7 @@ const SCROLL_TOLERANCE = 50;
 function parseArgs(argv) {
   const out = {
     ext: path.join(REPO, 'src'),
-    out: path.join(HERE, 'report.json'),
+    out: path.join(REPO, 'report.json'),
     settleMs: 2000,
     keepOpen: false,
     verbose: false,

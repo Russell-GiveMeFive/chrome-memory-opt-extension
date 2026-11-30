@@ -113,7 +113,7 @@ globalThis.__ts = {
 
 ```bash
 npm i                                    # 只装 playwright（浏览器已在 ms-playwright 缓存里）
-node eval/grade.mjs --ext ./src          # 输出 eval/report.json
+node eval/grade.mjs --ext ./src          # 输出 report.json（仓库根目录）
 node eval/grade.mjs --ext ./src --verbose --keep-open   # 保留浏览器窗口排查
 python3 eval/fixtures.py                 # 只想肉眼看 fixture 页面时
 ```

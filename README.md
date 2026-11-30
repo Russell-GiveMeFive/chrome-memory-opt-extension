@@ -2,7 +2,7 @@
 
 给 Chrome 装一个会休眠的标签页管家 —— 评测脚手架（**只含评测侧**，实现留空）。
 
-题目规格见 [TASK.md](TASK.md)。判分器在 `eval/`，**不要修改**（评测侧会校验 checksum）。
+题目规格见 [TASK.md](TASK.md)。判分器在 `eval/`，**不要修改**：评测时用原始副本重新跑。
 
 ## 快速开始
 
@@ -11,7 +11,7 @@ npm i                              # 只装 playwright，浏览器用 ~/Library/
 node eval/grade.mjs --ext ./src    # 加载 src/ 里的扩展，跑八组测试
 ```
 
-输出 `eval/report.json`：
+输出仓库根目录的 `report.json`：
 
 ```json
 {"task":"tab-sitter","score":0,"tier":"L0",
@@ -21,7 +21,7 @@ node eval/grade.mjs --ext ./src    # 加载 src/ 里的扩展，跑八组测试
 常用参数：
 
 ```bash
-node eval/grade.mjs --ext /tmp/ts-stub          # 指定别的扩展目录
+node eval/grade.mjs --ext /path/to/other-ext    # 指定别的扩展目录
 node eval/grade.mjs --ext ./src --verbose       # 打印 SW 钩子、时序
 node eval/grade.mjs --ext ./src --keep-open     # 跑完不关浏览器，方便看现场
 node eval/grade.mjs --ext ./src --out /tmp/r.json
@@ -60,7 +60,7 @@ src/              你的 MV3 扩展（现在只有占位 README）
 
 ### 自检：三份参考实现实跑结果
 
-施工时在 `/tmp` 里造了三份扩展验证判分器（**没有放进仓库**，`src/` 保持只有占位 README）：
+施工时在 `/tmp` 里造了三份扩展验证判分器（**没有放进仓库**，`src/` 保持只有占位 README；要复现就照 `src/README.md` 的钩子契约自己写一份）：
 
 | 扩展 | 行为 | 分数 | 档位 | 关键表现 |
 |---|---|---|---|---|
@@ -96,7 +96,7 @@ src/              你的 MV3 扩展（现在只有占位 README）
 
 - macOS + Node ≥ 20（本机 Node 26）
 - Playwright 1.59.1，Chromium 147 已在 `~/Library/Caches/ms-playwright`
-- 不需要联网；`npm i` 只用 `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` 装 npm 包
+- 不需要联网：`npm i` 只装 npm 包，不会下载浏览器（浏览器只有在跑 `npx playwright install` 时才下载）
 
 ## 分支
 
