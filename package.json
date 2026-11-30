@@ -1,0 +1,14 @@
+{
+  "name": "tab-sitter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tab Sitter — Chrome MV3 tab-suspension extension benchmark scaffold (eval side only)",
+  "scripts": {
+    "grade": "node eval/grade.mjs",
+    "fixtures": "python3 eval/fixtures.py"
+  },
+  "devDependencies": {
+    "playwright": "1.59.1"
+  }
+}
