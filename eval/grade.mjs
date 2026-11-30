@@ -798,6 +798,15 @@ async function main() {
     },
     durationMs: Date.now() - t0,
   };
+  try {
+    const storageBytes = await swEval(() => chrome.storage.session.getBytesInUse(null)).catch(() => null);
+    const swHeap = await swEval(() =>
+      globalThis.performance && performance.memory ? performance.memory.usedJSHeapSize : null,
+    ).catch(() => null);
+    report.runtime = { storage_session_bytes: storageBytes, sw_heap_bytes: swHeap };
+  } catch (e) {
+    report.runtime = { error: String((e && e.message) || e) };
+  }
 
   fs.mkdirSync(path.dirname(args.out), { recursive: true });
   fs.writeFileSync(args.out, JSON.stringify(report, null, 2));
